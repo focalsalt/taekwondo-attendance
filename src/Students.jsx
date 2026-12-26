@@ -85,6 +85,7 @@ export default function Students() {
               </form>
             ) : (
               <div className="actions">
+                <Link className="btn btn-auto" to={`/students/${student.id}`}>紀錄</Link>
                 <button className="btn btn-auto" type="button" disabled={busy} onClick={() => setEditing(student.id)}>改名</button>
                 {student.active ? (
                   <button className="btn btn-auto btn-danger" type="button" disabled={busy} onClick={() => deactivate(student)}>停用</button>

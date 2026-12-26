@@ -8,6 +8,7 @@ import Home from './Home.jsx'
 import Login from './Login.jsx'
 import { toPhone } from './phone.js'
 import SignOutButton from './SignOutButton.jsx'
+import StudentHistory from './StudentHistory.jsx'
 import Students from './Students.jsx'
 import { supabase } from './supabase.js'
 
@@ -78,6 +79,7 @@ export default function App() {
           <Route path="/account" element={<Account />} />
           <Route path="/attendance" element={<Attendance />} />
           <Route path="/students" element={<Students />} />
+          <Route path="/students/:id" element={<StudentHistory />} />
           <Route path="/coaches" element={isHead ? <Coaches /> : <Navigate to="/" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

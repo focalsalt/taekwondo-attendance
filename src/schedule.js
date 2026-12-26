@@ -1,5 +1,8 @@
 // 課表：週一至週五晚上、週六早晚、週日休。改課表時 supabase/attendance.sql 的 check 也要改
-const pad = (n) => String(n).padStart(2, '0')
+export const STATUSES = { present: '出席', absent: '缺席', late: '遲到', leave: '請假' } // absent 不存紀錄
+export const SESSIONS = { morning: '早上', evening: '晚上' }
+
+const pad =(n) => String(n).padStart(2, '0')
 
 // 用本地時間；toISOString() 是 UTC，台灣早上 8 點前會變成前一天
 export const toDateString = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`

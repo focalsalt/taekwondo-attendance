@@ -1,11 +1,8 @@
 import { useCallback, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { defaultDate, defaultSession, sessionsOf, toDateString } from './schedule.js'
+import { defaultDate, defaultSession, SESSIONS, sessionsOf, STATUSES, toDateString } from './schedule.js'
 import { supabase } from './supabase.js'
 import { useLive } from './useLive.js'
-
-const STATUSES = { present: '出席', absent: '缺席', late: '遲到', leave: '請假' } // absent 不存紀錄
-const SESSIONS = { morning: '早上', evening: '晚上' }
 
 export default function Attendance() {
   const [date, setDate] = useState(() => defaultDate(new Date()))
