@@ -33,21 +33,23 @@ async function patch(supabase, body) {
   if (!input) return fail(400, '資料格式不正確')
   const { userId, action, password } = input
 
-  const target = await supabase.from('staff').select('role').eq('user_id', userId).maybeSingle()
+  const target = await supabase.from('staff').select('role,email').eq('user_id', userId).maybeSingle()
   if (target.error) return serverError('target', target.error)
   const status = targetStatus(target.data)
   if (status) return fail(status, status === 404 ? '找不到這位教練' : '不能對總教練執行這個操作')
 
   const setAuth = (attributes) => supabase.auth.admin.updateUserById(userId, attributes)
   const setDisabled = (disabled) => supabase.from('staff').update({ disabled }).eq('user_id', userId)
+  // 一併還原登入 Email：拿到 session 的人可能改過它，再用忘記密碼回來（admin API 不寄信）
+  const restore = { password, email: target.data.email, email_confirm: true }
   // 停用先鎖資料、啟用最後才解鎖：中途失敗時偏向鎖住，重按即可。改密碼會刪掉對方全部 session
   const steps = {
-    reset_password: [() => setAuth({ password })],
+    reset_password: [() => setAuth(restore)],
     disable: [
       () => setDisabled(true),
       () => setAuth({ ban_duration: '876000h', password: crypto.randomUUID() + 'Aa1!' }),
     ],
-    enable: [() => setAuth({ ban_duration: 'none', password }), () => setDisabled(false)],
+    enable: [() => setAuth({ ...restore, ban_duration: 'none' }),() => setDisabled(false)],
   }[action]
 
   for (const step of steps) {
@@ -71,7 +73,9 @@ export async function handle(request, supabase) {
   if (request.method === 'GET') {
     const list = await supabase.from('staff').select('user_id,email,role,disabled').order('created_at')
     if (list.error) return serverError('list', list.error)
-    return Response.json(list.data.map(({ email, ...row }) => ({ ...row, phone: toPhone(email) })))
+    const coaches = list.data.map(({ email, ...row }) => ({ ...row, phone: toPhone(email) }))
+    // 含手機號碼，不留在共用電腦的快取
+    return Response.json(coaches, { headers: { 'cache-control': 'no-store' } })
   }
   if (request.method !== 'POST' && request.method !== 'PATCH') return fail(405, '不支援的操作')
   const body = await request.json().catch(() => null)
