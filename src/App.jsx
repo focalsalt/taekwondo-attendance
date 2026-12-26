@@ -7,6 +7,7 @@ import Home from './Home.jsx'
 import Login from './Login.jsx'
 import { toPhone } from './phone.js'
 import SignOutButton from './SignOutButton.jsx'
+import Students from './Students.jsx'
 import { supabase } from './supabase.js'
 
 const currentUserId = async () => (await supabase.auth.getSession()).data.session?.user.id
@@ -74,6 +75,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home isHead={isHead} />} />
           <Route path="/account" element={<Account />} />
+          <Route path="/students" element={<Students />} />
           <Route path="/coaches" element={isHead ? <Coaches /> : <Navigate to="/" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
