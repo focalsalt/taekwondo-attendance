@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Navigate, Route, Routes } from 'react-router'
 import Account from './Account.jsx'
+import Attendance from './Attendance.jsx'
 import Coaches from './Coaches.jsx'
 import { isAuthRejected } from './errors.js'
 import Home from './Home.jsx'
@@ -75,6 +76,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home isHead={isHead} />} />
           <Route path="/account" element={<Account />} />
+          <Route path="/attendance" element={<Attendance />} />
           <Route path="/students" element={<Students />} />
           <Route path="/coaches" element={isHead ? <Coaches /> : <Navigate to="/" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />

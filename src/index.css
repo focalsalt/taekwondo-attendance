@@ -75,3 +75,8 @@ a:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
 .list { margin: 0 0 1rem; padding: 0; list-style: none; }
 .list li { margin-bottom: 0.5rem; padding: 0.75rem; background: #fff; border: 2px solid var(--line); }
 .list form { margin-top: 0.75rem; }
+.statuses { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin-top: 0.5rem; }
+.statuses .btn { padding: 0.5rem 0; }
+.btn-toggle { color: var(--navy); background: #fff; }
+.btn-toggle[aria-pressed="true"] { color: #fff; background: var(--navy); }
+.btn-toggle[aria-pressed="true"]::before { content: "✓ "; }
